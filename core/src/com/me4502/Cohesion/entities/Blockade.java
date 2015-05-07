@@ -12,9 +12,10 @@ public class Blockade extends Entity {
 
 	@Override
 	public void onCollision(Entity ent) {
-		if(ent instanceof Projectile && !((Projectile) ent).hasCollided) {
+		if(ent instanceof Projectile && ent.timeSinceHit > 5) {
 			velocity.sub(ent.velocity.cpy().scl(ent.collisionDrag));
-			((Projectile)ent).hasCollided = true;
+			ent.timeSinceHit = 0;
+			timeSinceHit = 0;
 		}
 	}
 
